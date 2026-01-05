@@ -1,0 +1,51 @@
+@model List<ImageModel>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Basic Table</h4>
+        <a class="btn btn-primary" asp-area="Admin" asp-controller="Image" asp-action="Edit">New Image</a>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Trip Name</th>
+                    <th>Image Preview</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            @{
+                int count = 1;
+            }
+            <tbody>
+                @foreach(var img in Model)
+                {
+                <tr>
+                    <td>@(count++)</td>
+                    <td>@img.TbTrip.TripName</td>
+                    <td>
+                        <img src="~/Admin/assets/images/Trip/@img.ImageName" 
+                             alt="trip image" 
+                             style="width:150px; height:auto; border-radius:5px; object-fit:cover;">
+                    </td>
+                    <td>
+                        <a class="btn btn-success"
+                           asp-area="Admin" asp-controller="Image" asp-action="Edit"
+                           asp-route-id="@img.ImageId">Edit</a>
+                        <a class="btn btn-danger"
+                           asp-area="Admin" asp-controller="Image" asp-action="Delete"
+                           asp-route-id="@img.ImageId">Delete</a>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/Admin/assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="~/Admin/assets/vendors/datatables.net/jquery.dataTables.js"></script>
+    <script src="~/Admin/assets/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+    <script src="~/Admin/assets/js/data-table.js"></script>
+}

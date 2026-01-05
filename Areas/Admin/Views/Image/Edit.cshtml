@@ -1,0 +1,46 @@
+@model ImageModel
+
+<div class="row">
+    <!-- ====== FORM LEFT SIDE ====== -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Upload Image</h4>
+                <form class="forms-sample" method="post" enctype="multipart/form-data"
+                      asp-area="Admin" asp-controller="Image" asp-action="Save">
+                    <input type="hidden" asp-for="ImageId">
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Image</label>
+                           <input type="file" name="Files" class="form-control" onchange="previewImage(event)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="fw-bold">Select Trip</label>
+                        <select asp-for="TripId" asp-items="ViewBag.listTrips" class="form-select form-select-lg">
+                            <option value="">-- Choose Trip --</option>
+                        </select>
+                        <span asp-validation-for="TripId" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+                    <button type="reset" class="btn btn-light">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== IMAGE PREVIEW RIGHT SIDE ====== -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4 class="card-title">Preview</h4>
+                <img id="imagePreview" src="@(string.IsNullOrEmpty(@Model.ImageName)? Url.Content("~/Admin/assets/images/placeholder.png") :
+                Url.Content("~/Admin/assets/images/Trip/" + Model.ImageName))" 
+                     alt="Selected Image" style="max-width:100%; max-height:400px;" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Admin/assets/js/UploadImage.js"></script>

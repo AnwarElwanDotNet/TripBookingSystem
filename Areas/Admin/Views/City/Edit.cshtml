@@ -1,0 +1,30 @@
+@model CityModel
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Default form</h4>
+        <p class="card-description"> Basic form layout </p>
+        <form class="forms-sample" method="post" asp-area="Admin"
+         asp-controller="City" asp-action="Save">
+           <input type="hidden" asp-for="CityId">
+            <div class="form-group">
+                <label for="exampleInputUsername1">City Name</label>
+                <input type="text" asp-for="CityName" class="form-control" placeholder="Enter City Name">
+                <span asp-validation-for="CityName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="fw-bold">Select Country</label>
+
+                <select asp-for="CountryId" asp-items="ViewBag.listCountries" class="form-select form-select-lg">
+                    <option value="">-- Choose Country --</option>
+                </select>
+
+                <span asp-validation-for="CountryId" class="text-danger"></span>
+            </div>
+
+
+            <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+            <button class="btn btn-light">Cancel</button>
+        </form>
+    </div>
+</div>

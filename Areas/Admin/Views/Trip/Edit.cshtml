@@ -1,0 +1,47 @@
+@model TripModel
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Default form</h4>
+        <form class="forms-sample" method="post" asp-area="Admin" asp-controller="Trip"
+        asp-action="Save">
+            <input type="hidden" asp-for="TripId">
+            <div class="form-group">
+                <label for="exampleInputUsername1">Trip Name</label>
+                <input type="text" asp-for="TripName" class="form-control" placeholder="Enter Trip Name">
+                <span asp-validation-for="TripName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputEmail1">Description</label>
+                <textarea asp-for="Description" placeholder="Enter Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputPassword1">Price</label>
+                <input asp-for="Price" type="number" min="1" class="form-control" placeholder="Enter Price Number">
+                <span asp-validation-for="Price" class="text-danger
+                        "></span>
+            </div>
+            <div class="form-group">
+                <label class="fw-bold">Select Category</label>
+
+                <select asp-for="CategoryId" asp-items="ViewBag.listCategory" class="form-select form-select-lg">
+                    <option value="">-- Choose Category --</option>
+                </select>
+
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="fw-bold">Select City</label>
+
+                <select asp-for="CityId" asp-items="ViewBag.listCity" class="form-select form-select-lg">
+                    <option value="">-- Choose City --</option>
+                </select>
+
+                <span asp-validation-for="CityId" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+            <button class="btn btn-light">Cancel</button>
+        </form>
+    </div>
+</div>

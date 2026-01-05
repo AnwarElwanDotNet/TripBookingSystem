@@ -1,0 +1,83 @@
+@model TripModel
+
+<div class="container my-4">
+
+    <div class="row">
+        @if(ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+     
+        <div class="col-md-6">
+            <div id="tripCarousel" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                    @{
+                        bool first = true;
+                    }
+                    @foreach(var img in Model.TbImage)
+                    {
+                        <div class="carousel-item @(first ? "active" : "")">
+                            <img class="d-block w-100" src="~/Admin/assets/images/Trip/@img.ImageName" alt="@Model.TripName">
+                        </div>
+                        first = false;
+                    }
+                </div>
+                @if(Model.TbImage.Count > 1)
+                {
+                    <a class="carousel-control-prev" href="#tripCarousel" role="button" data-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#tripCarousel" role="button" data-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+    
+        <div class="col-md-6">
+            <h2>@Model.TripName</h2>
+            <p><strong>City:</strong> @Model.TbCities.CityName</p>
+            <p><strong>Category:</strong> @Model.TbCategories.CategoryName</p>
+            <p><strong>Price:</strong> @Model.Price</p>
+            <p><strong>Description:</strong> @Model.Description</p>
+
+            <hr />
+
+            <h4>Book This Trip</h4>
+            <form asp-controller="Booking" asp-action="Save" method="post">
+                <input type="hidden" name="TripId" value="@Model.TripId" />
+
+                <div class="form-group">
+                    <label for="Name">Your Name</label>
+                    <input type="text" class="form-control"  name="UserName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Email">Email</label>
+                    <input type="email" class="form-control" name="Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Phone">Phone</label>
+                    <input type="tel" class="form-control" name="PhoneNumber">
+                </div>
+                <div class="form-group">
+                    <label for="Phone">Number Of People</label>
+                    <input type="number" min="1" class="form-control" name="NumberOfPeople">
+                </div>
+                <div class="form-group">
+                    <label for="Phone">Trip Date</label>
+                    <input type="date"  class="form-control" name="TripDate">
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-2">Book Now</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
